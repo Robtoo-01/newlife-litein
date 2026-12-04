@@ -56,6 +56,7 @@
 <div class="topbar">
   <div class="wrap topbar__inner">
     <p><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg> Sundays 9:00 AM – 1:00 PM<span class="topbar__where"> · <a href="/visit#location">Litein, opp. Koiwa Road</a></span></p>
+    <a class="live-pill" href="/watch" data-live-status><span class="live-dot" aria-hidden="true"></span><span>Sunday 9:00 AM · Prayer 8:00 PM</span></a>
     <p class="topbar__social">
       <a href="https://www.youtube.com/@pastorrop/live" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-youtube"/></svg> Watch live</a>
       <a href="https://www.facebook.com/search/top?q=Pst%20Rop" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg> Facebook</a>
@@ -103,6 +104,15 @@
     <p class="eyebrow">Ministries</p>
     <h1>There's a place for you here.</h1>
     <p class="lead">Whatever your age or season of life, there's a way to worship, grow and belong at New Life. Find yours below — or ask us and we'll help.</p>
+    <div class="ministry-nav" role="group" aria-label="Filter ministries by category" data-ministry-filter>
+      <button class="chip is-active" type="button" data-ministry-cat="" aria-pressed="true">All ministries</button>
+      <button class="chip" type="button" data-ministry-cat="sundays" aria-pressed="false">Sundays</button>
+      <button class="chip" type="button" data-ministry-cat="midweek" aria-pressed="false">Midweek &amp; groups</button>
+      <button class="chip" type="button" data-ministry-cat="kids" aria-pressed="false">Kids &amp; youth</button>
+      <button class="chip" type="button" data-ministry-cat="prayer" aria-pressed="false">Prayer &amp; healing</button>
+      <button class="chip" type="button" data-ministry-cat="serve" aria-pressed="false">Serve &amp; outreach</button>
+    </div>
+    <p class="filters__count" data-ministry-count aria-live="polite" style="margin-top:var(--s-3);margin-bottom:0"></p>
     <nav class="ministry-nav" aria-label="Jump to a ministry">
       <a class="chip" href="#worship">Sunday worship</a><a class="chip" href="#communion">Holy Communion</a>
       <a class="chip" href="#healing">Healing &amp; deliverance</a><a class="chip" href="#prayer">Prayer</a>
@@ -117,31 +127,31 @@
 <section class="section">
   <div class="wrap">
 
-    <article class="ministry" id="worship" data-reveal>
+    <article class="ministry" id="worship" data-cat="sundays" data-reveal>
       <p class="eyebrow">Every Sunday</p>
       <div><h2>Sunday worship</h2><p>Joyful praise, a practical Bible message and prayer for your needs. If you're new, this is the best place to start.</p></div>
       <div class="facts"><ul class="meta"><li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>9:00 AM – 1:00 PM</span></li><li><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span>English &amp; Kiswahili</span></li><li><svg class="i" aria-hidden="true"><use href="#i-youtube"/></svg><span>Live on YouTube from 9:30 AM</span></li></ul><a class="link-arrow" href="/visit">Plan your visit <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </article>
 
-    <article class="ministry" id="communion" data-reveal>
+    <article class="ministry" id="communion" data-cat="sundays" data-reveal>
       <p class="eyebrow">Monthly programme</p>
       <div><h2>Holy Communion</h2><p>We gather at the Lord's Table to remember the cross, renew covenant and receive restoration. Communion seasons run over several days — dates are announced on Sundays.</p></div>
       <div class="facts"><ul class="meta"><li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>From 9:00 AM</span></li></ul><a class="link-arrow" href="/events">See dates <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </article>
 
-    <article class="ministry" id="healing" data-reveal>
+    <article class="ministry" id="healing" data-cat="sundays prayer" data-reveal>
       <p class="eyebrow">Sunday focus</p>
       <div><h2>Prophetic, healing &amp; deliverance</h2><p>Prayer for healing, for freedom from cycles that hold families back, and for personal restoration — within our Sunday services.</p><p class="hint">Prayer is never a substitute for medical care. Please keep following your doctor's advice.</p></div>
       <div class="facts"><ul class="meta"><li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>Within Sunday services</span></li></ul><a class="link-arrow" href="/connect#prayer">Request prayer <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </article>
 
-    <article class="ministry" id="prayer" data-reveal>
+    <article class="ministry" id="prayer" data-cat="prayer" data-reveal>
       <p class="eyebrow">By appointment</p>
       <div><h2>Prayer &amp; counselling</h2><p>Talk and pray with Pastor Rop or the prayer team — in person, by phone, or online every night. Requests are kept confidential within the pastoral team.</p></div>
       <div class="facts"><ul class="meta"><li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>Office 8:00 AM – 3:00 PM</span></li><li><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span><a href="tel:+254741277938">0741 277 938</a></span></li></ul><a class="link-arrow" href="/connect#prayer">Book a session <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </article>
 
-    <article class="ministry" id="special" data-reveal>
+    <article class="ministry" id="special" data-cat="sundays prayer" data-reveal>
       <p class="eyebrow">Seasonal</p>
       <div><h2>Special programmes</h2>
         <p><strong>Abrahamic Star &amp; Cross-Border Anointing</strong> — a multi-day programme of prayer for recognition, destiny and breakthrough, daily from 1:00 PM.</p>
@@ -150,16 +160,24 @@
       <div class="facts"><a class="link-arrow" href="/events">Upcoming dates <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </article>
 
-    <article class="ministry" id="choir" data-reveal>
+    <article class="ministry" id="choir" data-cat="midweek serve sundays" data-reveal>
       <p class="eyebrow">Worship</p>
       <div><h2>Choirs &amp; worship</h2><p>Our choirs lead the church in praise every Sunday, and meet during midweek fellowship on Wednesdays, 3:00 – 7:00 PM. If you love to sing, there's a place for you.</p></div>
       <div class="facts"><a class="link-arrow" href="https://wa.me/254741277938?text=Hello%2C%20I%27d%20like%20to%20join%20a%20choir." target="_blank" rel="noopener">Ask about joining <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </article>
 
-    <article class="ministry" id="kids" data-reveal>
+    <article class="ministry" id="kids" data-cat="kids sundays" data-reveal>
       <p class="eyebrow">Children</p>
       <div><h2>Kids &amp; Sunday school</h2>
         <p>Children are a joyful and important part of our church family. Every Sunday from 10:30 AM to 12:30 PM, while the adults are in the main service, children meet in their own Sunday school classes. They worship, learn God's Word and make friends.</p>
+        <div data-tabs style="margin-top:var(--s-5)">
+          <div class="tabs" role="tablist" aria-label="Kids ministry details">
+            <button class="tab-btn" type="button" role="tab" id="tab-kids-ages" aria-controls="panel-kids-ages" aria-selected="true">Age groups</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-kids-sched" aria-controls="panel-kids-sched" aria-selected="false">Sunday schedule</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-kids-checkin" aria-controls="panel-kids-checkin" aria-selected="false">Check-in &amp; pick-up</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-kids-safety" aria-controls="panel-kids-safety" aria-selected="false">Child safety</button>
+          </div>
+          <div role="tabpanel" id="panel-kids-ages" aria-labelledby="tab-kids-ages">
         <h3>Age groups</h3>
         <ul class="check">
           <li><strong>Nursery (0–3 years):</strong> a safe, quiet room with toys and simple songs. Parents or carers are welcome to stay with very young children.</li>
@@ -167,6 +185,8 @@
           <li><strong>Primary (8–12 years):</strong> Bible lessons, memory verses, discussion, quizzes and activities.</li>
           <li><strong>Teens (13–17 years):</strong> Teens Church, with praise and worship, teaching on faith and life issues, and mentorship.</li>
         </ul>
+        </div>
+          <div role="tabpanel" id="panel-kids-sched" aria-labelledby="tab-kids-sched">
         <h3>Sunday programme</h3>
         <ul class="meta">
           <li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span><strong>10:30 AM</strong> — children are signed in, followed by an opening prayer</span></li>
@@ -176,6 +196,8 @@
           <li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span><strong>12:15 PM</strong> — offering, closing prayer and getting ready for pick-up</span></li>
           <li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span><strong>12:30 PM</strong> — children are signed out and collected by parents</span></li>
         </ul>
+        </div>
+          <div role="tabpanel" id="panel-kids-checkin" aria-labelledby="tab-kids-checkin">
         <h3>Check-in &amp; pick-up</h3>
         <ul class="check">
           <li>On your first Sunday, a Sunday school teacher will help you register your child. We ask for the child's name and age, the parent's name and phone number, and any allergies or medical needs.</li>
@@ -184,6 +206,8 @@
           <li>Children wait in class until they are collected, and are not allowed to leave the church compound on their own.</li>
           <li>If your child needs you during class, a teacher will call you from the main service.</li>
         </ul>
+        </div>
+          <div role="tabpanel" id="panel-kids-safety" aria-labelledby="tab-kids-safety">
         <h3 id="child-safety">Keeping children safe</h3>
         <ul class="check">
           <li>All Sunday school teachers are committed church members, approved by church leadership and trained in our child protection policy.</li>
@@ -193,48 +217,50 @@
           <li>Photos of children are only taken or shared with a parent's permission.</li>
         </ul>
         <div class="notice" role="note"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><p>Parents can raise any concern with our Child Protection Officer. <strong>Childline Kenya: call 116</strong> (free, 24 hours) for any child in need of help or protection.</p></div>
+        </div>
+        </div>
         <p style="margin-top:var(--s-4)"><strong>Visiting with children?</strong> Arrive a few minutes before 10:30 AM and our Sunday school team will welcome you and help your child settle in. Children of all ages are welcome!</p>
       </div>
       <div class="facts"><ul class="meta"><li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>Sundays, 10:30 AM – 12:30 PM</span></li><li><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span>Ages 0–17, in four groups</span></li></ul><a class="link-arrow" href="/visit#kids">Visiting with kids <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </article>
 
-    <article class="ministry" id="youth" data-reveal>
+    <article class="ministry" id="youth" data-cat="kids sundays" data-reveal>
       <p class="eyebrow">Teens</p>
       <div><h2>Youth</h2><p>Teens aged 13–17 meet in <strong>Teens Church</strong> every Sunday from 10:30 AM to 12:30 PM — praise and worship, teaching on faith and life issues, and mentorship.</p></div>
       <div class="facts"><a class="link-arrow" href="https://wa.me/254741277938?text=Hello%2C%20I%27d%20like%20to%20know%20about%20the%20youth%20ministry." target="_blank" rel="noopener">Ask about youth <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </article>
 
-    <article class="ministry" id="young-adults" data-reveal>
+    <article class="ministry" id="young-adults" data-cat="midweek" data-reveal>
       <p class="eyebrow">18–30s</p>
       <div><h2>Young adults</h2><p>Interested in a group for young adults? Let us know — we'd love to hear from you.</p></div>
       <div class="facts"><a class="link-arrow" href="/contact">Ask us <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </article>
 
-    <article class="ministry" id="groups" data-reveal>
+    <article class="ministry" id="groups" data-cat="midweek" data-reveal>
       <p class="eyebrow">Midweek</p>
       <div><h2>Fellowships &amp; groups</h2><p>Fellowships are where Sunday friendships grow into family — praying, studying the Bible and caring for one another. <strong>Midweek fellowship meets every Wednesday, 3:00 – 7:00 PM</strong> at the church.</p></div>
       <div class="facts"><a class="link-arrow" href="/connect#groups">Join a group <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </article>
 
-    <article class="ministry" id="women" data-reveal>
+    <article class="ministry" id="women" data-cat="midweek" data-reveal>
       <p class="eyebrow">Fellowship</p>
       <div><h2>Women</h2><p>Ask us about fellowship for women — we'd love to connect you.</p></div>
       <div class="facts"><a class="link-arrow" href="/contact">Ask us <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </article>
 
-    <article class="ministry" id="men" data-reveal>
+    <article class="ministry" id="men" data-cat="midweek" data-reveal>
       <p class="eyebrow">Fellowship</p>
       <div><h2>Men</h2><p>Ask us about fellowship for men — we'd love to connect you.</p></div>
       <div class="facts"><a class="link-arrow" href="/contact">Ask us <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </article>
 
-    <article class="ministry" id="outreach" data-reveal>
+    <article class="ministry" id="outreach" data-cat="serve" data-reveal>
       <p class="eyebrow">Mission</p>
       <div><h2>Outreach &amp; missions</h2><p>Impacting our world starts with our neighbours in Litein.</p></div>
       <div class="facts"><a class="link-arrow" href="/contact">Get involved <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </article>
 
-    <article class="ministry" id="serve" data-reveal>
+    <article class="ministry" id="serve" data-cat="serve" data-reveal>
       <p class="eyebrow">Volunteer</p>
       <div><h2>Serve with us</h2><p>Ushers, choirs, prayer team and more — every Sunday is made possible by people who serve.</p></div>
       <div class="facts"><a class="link-arrow" href="/connect#serve">Serve with us <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>

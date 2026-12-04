@@ -56,6 +56,7 @@
 <div class="topbar">
   <div class="wrap topbar__inner">
     <p><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg> Sundays 9:00 AM – 1:00 PM<span class="topbar__where"> · <a href="/visit#location">Litein, opp. Koiwa Road</a></span></p>
+    <a class="live-pill" href="/watch" data-live-status><span class="live-dot" aria-hidden="true"></span><span>Sunday 9:00 AM · Prayer 8:00 PM</span></a>
     <p class="topbar__social">
       <a href="https://www.youtube.com/@pastorrop/live" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-youtube"/></svg> Watch live</a>
       <a href="https://www.facebook.com/search/top?q=Pst%20Rop" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg> Facebook</a>
@@ -136,6 +137,16 @@
     <div class="card" data-reveal>
       <form class="form" data-wa="Prayer request — New Life Church Litein" novalidate>
         <div class="hp" aria-hidden="true"><label>Leave this blank<input name="company" tabindex="-1" autocomplete="off"></label></div>
+        <div>
+          <span class="label">Prayer focus <span class="opt" style="color:#c4cce0">(optional — tap any that apply)</span></span>
+          <div class="pill-group" data-prayer-tags>
+            <button class="chip" type="button" data-tag="Healing" aria-pressed="false">Healing</button>
+            <button class="chip" type="button" data-tag="Family" aria-pressed="false">Family</button>
+            <button class="chip" type="button" data-tag="Breakthrough" aria-pressed="false">Breakthrough</button>
+            <button class="chip" type="button" data-tag="Guidance" aria-pressed="false">Guidance</button>
+            <button class="chip" type="button" data-tag="Thanksgiving" aria-pressed="false">Thanksgiving</button>
+          </div>
+        </div>
         <div class="form__row">
           <label for="pr-name">Your name <span class="opt">(optional)</span><input id="pr-name" autocomplete="name" data-label="Name"></label>
           <label for="pr-phone">Phone <span class="opt">(optional)</span><input id="pr-phone" type="tel" autocomplete="tel" data-validate data-label="Phone" aria-describedby="pr-phone-error"><span class="error" id="pr-phone-error"></span></label>
@@ -143,6 +154,11 @@
         <label for="pr-msg">Your prayer request<textarea id="pr-msg" required data-validate data-min="5" data-msg="Please write a short message (at least 5 characters)." data-label="Request" aria-describedby="pr-msg-error"></textarea><span class="error" id="pr-msg-error"></span></label>
         <label class="checkbox" for="pr-private"><input id="pr-private" type="checkbox" data-label="Keep private (pastors only, don't mention my name in church)"> Only share with the pastors — don't mention my name in church.</label>
         <label class="checkbox" for="pr-call"><input id="pr-call" type="checkbox" data-label="Please call me for counselling"> I'd like a call to arrange counselling.</label>
+        <div class="form-conditional" data-show-when="pr-call=true" hidden>
+          <label for="pr-call-time">Preferred call time <span class="opt" style="color:#c4cce0">(office hours: Mon–Fri, 8:00 AM – 3:00 PM)</span>
+            <select id="pr-call-time" data-label="Preferred call time"><option value="">Anytime (8 AM – 3 PM)</option><option>Morning (8:00 – 10:30 AM)</option><option>Midday (10:30 AM – 1:00 PM)</option><option>Afternoon (1:00 – 3:00 PM)</option></select>
+          </label>
+        </div>
         <button class="btn btn--primary" type="submit"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg> Send prayer request</button>
       </form>
       <div class="form-success" tabindex="-1" hidden><strong>We're praying with you.</strong> WhatsApp should have opened with your request — press send there. We usually reply within a day.</div>

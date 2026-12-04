@@ -56,6 +56,7 @@
 <div class="topbar">
   <div class="wrap topbar__inner">
     <p><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg> Sundays 9:00 AM – 1:00 PM<span class="topbar__where"> · <a href="/visit#location">Litein, opp. Koiwa Road</a></span></p>
+    <a class="live-pill" href="/watch" data-live-status><span class="live-dot" aria-hidden="true"></span><span>Sunday 9:00 AM · Prayer 8:00 PM</span></a>
     <p class="topbar__social">
       <a href="https://www.youtube.com/@pastorrop/live" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-youtube"/></svg> Watch live</a>
       <a href="https://www.facebook.com/search/top?q=Pst%20Rop" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg> Facebook</a>
@@ -108,16 +109,31 @@
 
 <section class="section" aria-labelledby="ways-title">
   <div class="wrap split">
-    <div class="card" data-reveal>
+    <div class="card" data-reveal data-give-assistant>
       <p class="eyebrow">M-PESA</p>
       <h2 id="ways-title" style="font-size:var(--step-2)">Lipa na M-PESA · Buy Goods</h2>
       <div class="till">
         <div><small>Till number</small><b>6887385</b></div>
-        <button class="btn btn--ghost btn--sm" type="button" data-copy="6887385"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg> <span data-copy-label>Copy till</span></button>
+        <button class="btn btn--ghost btn--sm" type="button" data-copy="6887385" data-copy-toast="M-PESA till 6887385 copied"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg> <span data-copy-label>Copy till</span></button>
       </div>
-      <ol class="steps">
+      <div style="margin-bottom:var(--s-5)">
+        <span class="label">Select purpose &amp; quick amount <span class="opt">(optional helper)</span></span>
+        <div class="pill-group">
+          <button class="chip is-active" type="button" data-give-purpose="Tithe" aria-pressed="true">Tithe</button>
+          <button class="chip" type="button" data-give-purpose="Offering" aria-pressed="false">Offering</button>
+          <button class="chip" type="button" data-give-purpose="Thanksgiving" aria-pressed="false">Thanksgiving</button>
+          <button class="chip" type="button" data-give-purpose="Missions / Outreach" aria-pressed="false">Missions</button>
+        </div>
+        <div class="pill-group" style="margin-top:.55rem">
+          <button class="chip" type="button" data-give-amt="200">KES 200</button>
+          <button class="chip" type="button" data-give-amt="500">KES 500</button>
+          <button class="chip" type="button" data-give-amt="1000">KES 1,000</button>
+          <button class="chip" type="button" data-give-amt="2000">KES 2,000</button>
+        </div>
+      </div>
+      <ol class="steps steps--interactive" aria-label="Interactive M-PESA steps (tap each step as you go)">
         <li><div><h3>Open M-PESA</h3><p>Choose <strong>Lipa na M-PESA</strong>, then <strong>Buy Goods and Services</strong>.</p></div></li>
-        <li><div><h3>Enter till 6887385</h3><p>Then your amount and your M-PESA PIN.</p></div></li>
+        <li><div><h3>Enter till 6887385</h3><p>Then your amount <strong data-step-amount></strong> and your M-PESA PIN.</p></div></li>
         <li><div><h3>Check the name</h3><p>Make sure it matches the registered church name before you confirm. Keep the SMS as your receipt.</p></div></li>
       </ol>
     </div>
@@ -131,8 +147,21 @@
         <p>Coming soon. When it's ready, you'll find a secure link here.</p>
       </div>
       <div class="card">
-        <h3>Receipts</h3>
-        <p>For an official receipt, WhatsApp your M-PESA confirmation code to <a href="https://wa.me/254741277938" target="_blank" rel="noopener">0741 277 938</a>.</p>
+        <h3>Request an official receipt</h3>
+        <p>Enter your M-PESA confirmation code below to send a prefilled receipt request on WhatsApp.</p>
+        <form class="form" data-wa="Official Giving Receipt Request — New Life Church Litein" novalidate style="margin-top:var(--s-4)">
+          <div class="hp" aria-hidden="true"><label>Leave this blank<input name="company" tabindex="-1" autocomplete="off"></label></div>
+          <div class="form__row">
+            <label for="rc-code">M-PESA code<input id="rc-code" required data-validate data-min="6" data-msg="Enter your M-PESA code (e.g. UA12BC34DE)." data-label="M-PESA Code" placeholder="e.g. UA12BC34DE" aria-describedby="rc-code-error"><span class="error" id="rc-code-error"></span></label>
+            <label for="rc-amount">Amount (KES) <span class="opt">(optional)</span><input id="rc-amount" type="number" min="1" data-label="Amount (KES)" placeholder="1000"></label>
+          </div>
+          <div class="form__row">
+            <label for="rc-purpose">Purpose<select id="rc-purpose" data-label="Purpose"><option>Tithe</option><option>Offering</option><option>Thanksgiving</option><option>Missions / Outreach</option></select></label>
+            <label for="rc-name">Your name <span class="opt">(optional)</span><input id="rc-name" autocomplete="name" data-label="Name"></label>
+          </div>
+          <button class="btn btn--ink btn--sm" type="submit"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg> Request receipt on WhatsApp</button>
+        </form>
+        <div class="form-success" tabindex="-1" hidden><strong>Receipt request ready!</strong> WhatsApp should have opened with your M-PESA details.</div>
       </div>
       <div class="notice" role="note">
         <svg class="i" aria-hidden="true"><use href="#i-check"/></svg>

@@ -56,6 +56,7 @@
 <div class="topbar">
   <div class="wrap topbar__inner">
     <p><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg> Sundays 9:00 AM – 1:00 PM<span class="topbar__where"> · <a href="/visit#location">Litein, opp. Koiwa Road</a></span></p>
+    <a class="live-pill" href="/watch" data-live-status><span class="live-dot" aria-hidden="true"></span><span>Sunday 9:00 AM · Prayer 8:00 PM</span></a>
     <p class="topbar__social">
       <a href="https://www.youtube.com/@pastorrop/live" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-youtube"/></svg> Watch live</a>
       <a href="https://www.facebook.com/search/top?q=Pst%20Rop" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg> Facebook</a>
@@ -107,6 +108,7 @@
       <div class="actions"><a class="btn btn--primary" href="#plan">Let us know you're coming</a><a class="btn btn--ghost" href="#faq">Questions</a></div>
     </div>
     <div class="card service-card" id="times">
+      <a class="live-pill live-pill--light" href="/watch" data-live-status style="margin-bottom:var(--s-2)"><span class="live-dot" aria-hidden="true"></span><span>Sunday 9:00 AM · Prayer 8:00 PM</span></a>
       <span class="badge"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg> Service times</span>
       <h2>Sunday worship</h2>
       <p class="time">9:00 AM – 1:00 PM</p>
@@ -203,15 +205,28 @@
       <p>Prefer to talk? Call <a href="tel:+254741277938">0741 277 938</a>.</p>
     </div>
     <div class="card" data-reveal>
-      <form class="form" data-wa="Hello New Life Church! I'm planning to visit." novalidate>
+      <form class="form" id="visit-form" data-wa="Hello New Life Church! I'm planning to visit." novalidate>
         <div class="hp" aria-hidden="true"><label>Leave this blank<input name="company" tabindex="-1" autocomplete="off"></label></div>
         <div class="form__row">
           <label for="pv-name">Your name<input id="pv-name" name="name" autocomplete="name" required data-validate data-label="Name" data-msg="Please tell us your name." aria-describedby="pv-name-error"><span class="error" id="pv-name-error"></span></label>
           <label for="pv-date">Which Sunday? <span class="opt">(optional)</span><input id="pv-date" name="date" type="date" data-label="Visiting on"></label>
         </div>
+        <div>
+          <span class="hint" style="color:#c4cce0">Quick-pick an upcoming Sunday:</span>
+          <div class="pill-group" data-sunday-pills></div>
+        </div>
         <label for="pv-group">Who's coming? <span class="opt">(optional)</span>
           <select id="pv-group" name="group" data-label="Coming with"><option value="">Choose…</option><option>Just me</option><option>Me and my spouse</option><option>Family with children</option><option>A group of friends</option></select>
         </label>
+        <div class="form-conditional" data-show-when="pv-group=Family with children" hidden>
+          <span class="label" style="color:#fff">Children's Sunday school ages <span class="opt" style="color:#c4cce0">(optional, helps teachers prepare)</span></span>
+          <div class="checkbox-grid">
+            <label class="checkbox"><input type="checkbox" value="Nursery (0–3)" data-label="Children age groups"> Nursery (0–3)</label>
+            <label class="checkbox"><input type="checkbox" value="Beginners (4–7)" data-label="Children age groups"> Beginners (4–7)</label>
+            <label class="checkbox"><input type="checkbox" value="Primary (8–12)" data-label="Children age groups"> Primary (8–12)</label>
+            <label class="checkbox"><input type="checkbox" value="Teens (13–17)" data-label="Children age groups"> Teens (13–17)</label>
+          </div>
+        </div>
         <label for="pv-msg">Anything we should know? <span class="opt">(optional)</span><textarea id="pv-msg" name="message" data-label="Note" placeholder="Questions, access needs, prayer…"></textarea></label>
         <button class="btn btn--primary" type="submit"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg> Send via WhatsApp</button>
       </form>
@@ -225,6 +240,10 @@
     <div class="section__head" data-reveal>
       <p class="eyebrow">FAQ</p>
       <h2 id="faq-title">Questions, answered.</h2>
+    </div>
+    <div class="faq-tools" data-reveal data-faq-tools>
+      <input type="search" placeholder="Filter questions (e.g. wear, kids, parking)…" aria-label="Filter frequently asked questions">
+      <button class="btn btn--ghost btn--sm" type="button" data-faq-toggle>Expand all</button>
     </div>
     <div class="faq" data-reveal>
       <details><summary>What time are services?</summary><div><p>Sunday worship runs from 9:00 AM to 1:00 PM, and is streamed live on YouTube from 9:30 AM. Special programmes, such as anointing weeks, usually run from 1:00 PM. There's an online prayer service on Facebook every evening from 8:00 PM.</p></div></details>

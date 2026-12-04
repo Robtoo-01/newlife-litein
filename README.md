@@ -1,6 +1,6 @@
 # New Life Church Litein — website
 
-Marketing site for **New Life Prayer Center and Church, Litein** (Kericho County, Kenya),
+Multi-page static website for **New Life Prayer Center and Church, Litein** (Kericho County, Kenya),
 part of the Newlife Prayer Center & Church family.
 
 Live: https://newlife-litein.pages.dev/
@@ -9,73 +9,46 @@ Live: https://newlife-litein.pages.dev/
 
 ```
 newlife-litein/
-├── index.html          # the whole site — markup, styles and scripts in one file
-├── 404.html            # branded "page not found" (Cloudflare Pages serves it automatically)
-├── images/             # photography (7 files, ~0.5 MB, optimised)
-├── favicon.svg         # brand mark (modern browsers)
-├── favicon.ico         # fallback icon
-├── apple-touch-icon.png
-├── icon-192.png / icon-512.png
-├── site.webmanifest    # PWA / home-screen metadata
-├── robots.txt          # crawler rules + sitemap pointer
-├── sitemap.xml         # single-page sitemap
-├── _headers            # Cloudflare Pages security headers (CSP, HSTS, etc.)
-├── CHECKLIST.md        # launch & security checklist, item by item
-└── README.md
+├── index.html          # Home page (hero, live status, quick links, invite, latest video)
+├── about.html          # Church story, interactive journey timeline, beliefs & Pastor Rop
+├── visit.html          # First-visit guide, Sunday picker, map, FAQ filter
+├── watch.html          # Latest message, Shine Jesus FM radio, filterable archive + notes
+├── ministries.html     # Category-filtered ministries & tabbed Kids / Child Safety guide
+├── events.html         # Upcoming / past events tabs, .ics calendar generator, poster lightbox
+├── connect.html        # Next steps, prayer focus tags & WhatsApp counselling form
+├── give.html           # Interactive M-PESA helper (till 6887385) & receipt request form
+├── contact.html        # Live Nairobi office-hours badge, copyable address, WhatsApp form & map
+├── privacy.html / terms.html / accessibility.html / filming-notice.html / brand.html / 404.html
+├── assets/
+│   ├── css/site.css    # Design system & interactive component styles
+│   ├── js/site.js      # Progressive interactive enhancements (CSP-compliant, zero cookies)
+│   └── logo/           # SVG logo marks
+├── images/             # Optimised photography & posters
+├── sw.js               # Offline-first Service Worker for core pages & Sunday guide
+├── sunday-service.ics  # Recurring Sunday worship calendar file
+├── site.webmanifest    # PWA metadata
+├── robots.txt / sitemap.xml
+└── _headers            # Cloudflare Pages security & caching headers
 ```
 
-The page is a single self-contained `index.html`: CSS in a `<style>` block, behaviour (navigation,
-scroll effects, dynamic service/event/testimony cards, the WhatsApp contact form, click-to-load map,
-sticky mobile CTA) in `<script>` blocks at the end. Images are plain files referenced by relative path.
+There is **no build step** — it's pure static HTML, CSS and vanilla JS. Serve the folder over HTTP (e.g. `python -m http.server`) to preview cleanly with root-relative paths and Service Worker support.
 
-There is **no build step** — it's static files. Open `index.html` in a browser to preview.
+## Interactive highlights
 
-## Design
+- **Live schedule & office status (`Africa/Nairobi`)** — updates topbar, service cards, and office hours automatically.
+- **Quick Search (`Ctrl+K` / `/`)** — keyboard-navigable sitewide directory with one-click M-PESA till copy.
+- **Watch & Radio** — mutual-exclusion playback (YouTube embeds & Shine Jesus FM), sticky mini-player, URL-synced sermon filters, series chips, and `localStorage` personal sermon notes.
+- **Events & Visit** — client-side `.ics` calendar generator, Upcoming/Past tabs, poster/photo lightbox, upcoming-Sunday quick pills, and conditional Sunday school age-group selection.
+- **Giving & Forms** — interactive M-PESA step checklist, purpose/amount helper, official receipt WhatsApp form, clipboard toast feedback, and WhatsApp form edit/recovery actions.
+- **Offline support** — `sw.js` caches core pages and service details without setting cookies.
 
-Aligned to the **Newlife Prayer Center & Church** parent brand (newlifeprayercenterandchurch.org):
-royal-blue / gold / red palette on white, **Cinzel** classical serif headings with **Lato** body
-text (Google Fonts), vibrant full-colour bands (royal-blue Services, red event card, deep-blue
-footer) with translucent glass cards, and gold pill badges. The copy, photography and logo mark are
-original to this site — only the visual language matches the family brand. Tasteful motion — a slow
-hero Ken-Burns drift, staggered entrance, floating elements and micro-interactions — is disabled
-automatically for visitors who prefer reduced motion.
+## Privacy & security
 
-## Editing content
+- No cookies are set on load; YouTube and Google Maps are **click-to-load**, and there is no third-party tracking.
+- Forms validate inline and open directly in WhatsApp (`wa.me/254741277938`) — nothing is stored on a server.
+- Security headers (strict CSP, HSTS, `X-Frame-Options`, `Permissions-Policy`, `worker-src 'self'`) ship in `_headers`.
 
-Most wording you'll want to change is in the two data blocks near the top of the `<script>`:
+## Deploy (Cloudflare Pages)
 
-- `EVENTS` — upcoming programmes (title, dates, time, description). The soonest unfinished one shows
-  automatically in the "at a glance" section; with none upcoming it falls back to the weekly service.
-- `SERVICES` — the service cards.
-- `TESTIMONIES` — testimony cards (currently marked as samples — replace with approved ones).
-
-Other details (phone `0741 277 938`, M-PESA till `6887385`, service times, address, map, socials)
-sit in the markup and can be edited directly.
-
-## Privacy & security (summary)
-
-- No cookies are set on load; the map and YouTube are **click-to-load**, and there's no analytics —
-  so no cookie banner is required.
-- Prayer requests open in WhatsApp and are never stored on a server.
-- Security headers (CSP, HSTS, anti-clickjacking, etc.) ship in `_headers`.
-- See **CHECKLIST.md** for the full item-by-item status.
-
-To enable privacy-friendly, cookieless traffic stats, switch on **Cloudflare Web Analytics** in the
-Pages dashboard (no code change, no banner needed).
-
-## Deploy
-
-### Cloudflare Pages (current host)
-1. Push this repo to GitHub.
-2. In Cloudflare Pages, create a project from the repo.
-3. Framework preset: **None**. Build command: *(empty)*. Build output directory: `/`.
-
-`_headers`, `robots.txt`, `sitemap.xml` and `404.html` are picked up automatically by Pages.
-
-### GitHub Pages
-Serves from `index.html` at the root. Note: GitHub Pages ignores `_headers` — security headers there
-would need a different mechanism (e.g. a `<meta http-equiv>` CSP or a proxy).
-
-## Licence / credits
-
-Content and photography © New Life Prayer Center and Church – Litein.
+1. Push to GitHub and connect to Cloudflare Pages.
+2. Framework preset: **None**, build command: *(empty)*, output directory: `/`.

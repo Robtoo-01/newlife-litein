@@ -56,6 +56,7 @@
 <div class="topbar">
   <div class="wrap topbar__inner">
     <p><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg> Sundays 9:00 AM – 1:00 PM<span class="topbar__where"> · <a href="/visit#location">Litein, opp. Koiwa Road</a></span></p>
+    <a class="live-pill" href="/watch" data-live-status><span class="live-dot" aria-hidden="true"></span><span>Sunday 9:00 AM · Prayer 8:00 PM</span></a>
     <p class="topbar__social">
       <a href="https://www.youtube.com/@pastorrop/live" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-youtube"/></svg> Watch live</a>
       <a href="https://www.facebook.com/search/top?q=Pst%20Rop" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg> Facebook</a>
@@ -157,9 +158,13 @@
       <h2 id="radio-title">Listen live on Shine Jesus FM</h2>
       <p class="lead">Short on data or on the move? Hear our services, worship and teaching on Shine Jesus FM, in English and Kiswahili.</p>
     </div>
-    <div class="card" data-reveal>
+    <div class="card radio-player" data-reveal data-radio-player>
       <h3><svg class="i" aria-hidden="true"><use href="#i-radio"/></svg> Shine Jesus FM</h3>
-      <audio controls preload="none" src="https://stream.zeno.fm/zamdenmbjbguv" aria-label="Shine Jesus FM live stream" style="width:100%;margin-block:var(--s-4)">
+      <div class="radio-controls">
+        <button class="btn btn--primary btn--sm" type="button" data-radio-toggle>Play Shine Jesus FM</button>
+        <span class="radio-status" data-radio-status aria-live="polite">Ready · low-data stream</span>
+      </div>
+      <audio controls preload="none" src="https://stream.zeno.fm/zamdenmbjbguv" aria-label="Shine Jesus FM live stream">
         <a href="https://zeno.fm/radio/shine-jesus-fm/">Listen on Zeno.FM</a>
       </audio>
       <p class="embed-note">Press play to start the live stream. Nothing loads until you do. If the player doesn't work on your phone, <a href="https://zeno.fm/radio/shine-jesus-fm/" target="_blank" rel="noopener">open Shine Jesus FM on Zeno.FM</a>.</p>
@@ -173,10 +178,19 @@
       <p class="eyebrow">Sermon archive</p>
       <h2 id="archive-title">Past messages</h2>
     </div>
+    <div class="series-chips" role="group" aria-label="Filter by series" data-series-chips>
+      <button class="chip is-active" type="button" data-series-chip="" aria-pressed="true">All series</button>
+      <button class="chip" type="button" data-series-chip="Healing &amp; Deliverance" aria-pressed="false">Healing &amp; Deliverance</button>
+      <button class="chip" type="button" data-series-chip="Holy Communion" aria-pressed="false">Holy Communion</button>
+      <button class="chip" type="button" data-series-chip="Holy Communion &amp; Anointing" aria-pressed="false">Communion &amp; Anointing</button>
+      <button class="chip" type="button" data-series-chip="Abrahamic Star &amp; Cross-Border Anointing" aria-pressed="false">Abrahamic Star</button>
+      <button class="chip" type="button" data-series-chip="Prayer" aria-pressed="false">Prayer</button>
+      <button class="chip" type="button" data-series-chip="Testimonies" aria-pressed="false">Testimonies</button>
+    </div>
     <form class="filters" role="search" data-sermon-filter>
       <label>Search<input type="search" name="q" placeholder="Title, scripture, topic…"></label>
       <label>Series<select name="series"><option value="">All series</option><option>Abrahamic Star &amp; Cross-Border Anointing</option><option>Healing &amp; Deliverance</option><option>Holy Communion</option><option>Holy Communion &amp; Anointing</option><option>Prayer</option><option>Testimonies</option></select></label>
-      <label>Speaker<select name="speaker"><option value="">All speakers</option><option>Pastor Rop</option></select></label>
+      <label>Speaker<select name="speaker"><option value="">All speakers</option><option>Pastor Rop</option><option value="_other">Church / Testimony services</option></select></label>
     </form>
     <p class="filters__count" aria-live="polite" data-sermon-count></p>
     <div class="grid grid--3" data-sermons><article class="sermon card" data-reveal
@@ -494,6 +508,11 @@
   </div>
       </div>
     </article></div>
+    <div class="empty card" data-sermon-empty hidden style="margin-top:var(--s-5)">
+      <h3>No matching messages</h3>
+      <p>Try a different keyword, or reset the filters to view all messages in the archive.</p>
+      <button class="btn btn--ink btn--sm" type="button" data-sermon-reset>Reset filters</button>
+    </div>
   </div>
 </section>
 
