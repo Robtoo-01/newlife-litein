@@ -124,24 +124,28 @@
   const updateLiveStatus = () => {
     const now = getNairobiNow();
     const mins = now.hour * 60 + now.minute;
-    let state = 'upcoming', text = 'Sunday 9:00 AM · Prayer 8:00 PM', href = '/visit#times';
+    let state = 'upcoming', text = 'Sunday 9:00 AM · Prayer 8:00 PM', shortText = 'Sun 9 AM · Prayer 8 PM', href = '/visit#times';
 
     if (now.day === 0 && mins >= 540 && mins < 780) {
       state = 'live';
       text = mins >= 570 ? 'Live now · Sunday Worship' : 'In service now · Live stream 9:30 AM';
+      shortText = 'Live now';
       href = mins >= 570 ? 'https://www.youtube.com/@pastorrop/live' : '/watch';
     } else if (mins >= 1200 && mins < 1260) {
       state = 'live';
       text = 'Live now · Nightly Prayer';
+      shortText = 'Live now';
       href = 'https://www.facebook.com/search/top?q=Pst%20Rop';
     } else if (now.day === 3 && mins >= 900 && mins < 1140) {
       state = 'live';
       text = 'Happening now · Midweek Fellowship';
+      shortText = 'Fellowship now';
       href = '/ministries#groups';
     } else if (mins < 1200) {
       const diff = 1200 - mins;
       const h = Math.floor(diff / 60), m = diff % 60;
       text = h > 0 ? `Prayer live tonight at 8:00 PM (in ${h}h ${m}m)` : `Prayer live in ${m}m (8:00 PM)`;
+      shortText = 'Prayer 8 PM';
       href = '/watch';
     }
 
@@ -153,8 +157,19 @@
         if (href.startsWith('http')) { el.target = '_blank'; el.rel = 'noopener'; }
         else { el.removeAttribute('target'); el.removeAttribute('rel'); }
       }
-      const span = el.querySelector('span:last-child') || el;
-      span.textContent = text;
+      let fullEl = el.querySelector('.live-pill__full');
+      let shortEl = el.querySelector('.live-pill__short');
+      if (!fullEl || !shortEl) {
+        const legacy = el.querySelector('span:last-child');
+        fullEl = document.createElement('span');
+        fullEl.className = 'live-pill__full';
+        shortEl = document.createElement('span');
+        shortEl.className = 'live-pill__short';
+        if (legacy) legacy.replaceWith(fullEl, shortEl);
+        else el.append(fullEl, shortEl);
+      }
+      if (fullEl.textContent !== text) fullEl.textContent = text;
+      if (shortEl.textContent !== shortText) shortEl.textContent = shortText;
     });
 
     const officeEl = $('[data-office-status]');
@@ -184,7 +199,7 @@
     { title: 'Meet Pastor Patrick Rop', desc: 'Senior Pastor story, leadership & beliefs', url: '/about#leadership', tag: 'About' },
     { title: 'Contact Church Office', desc: 'Call or WhatsApp 0741 277 938 (Mon–Fri, 8 AM – 3 PM)', url: '/contact', tag: 'Contact' },
     { title: 'Frequently Asked Questions', desc: 'What to wear, children, giving, parking & languages', url: '/visit#faq', tag: 'FAQ' },
-    { title: 'Filming & Consent Notice', desc: 'Blue-ribbon camera-free rows & media rights', url: '/filming-notice', tag: 'Notice' }
+    { title: 'Filming & Livestream Notice', desc: 'Public notice by Shine Jesus Media Department · 0741 277 938', url: '/filming-notice', tag: 'Notice' }
   ];
 
   let searchModal = null, lastFocus = null;
@@ -560,10 +575,17 @@
   });
 
   // ---------- Events: Upcoming vs Past tabs + dynamic status badges ----------
+  const previewDateParam = new URLSearchParams(location.search).get('previewDate');
+  const getToday = () => {
+    const d = previewDateParam && /^\d{4}-\d{2}-\d{2}$/.test(previewDateParam) ? new Date(previewDateParam + 'T12:00:00') : new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
+  };
+
   const eventList = $('[data-events]');
   if (eventList) {
-    const today = new Date(); today.setHours(0, 0, 0, 0);
-    const cards = $$('[data-end]', eventList);
+    const today = getToday();
+    const cards = $$(':scope > [data-end]', eventList);
     const tabsWrap = $('[data-events-tabs]');
     const emptyEl = $('[data-events-empty]');
     let upCount = 0, pastCount = 0;
@@ -1015,8 +1037,25 @@
     });
   }
 
-  // ---------- Expiring sections & copyright year ----------
-  $$('[data-expires]').forEach(el => { if (new Date(el.dataset.expires + 'T23:59:59') < new Date()) el.hidden = true; });
+  // ---------- Expiring sections, home invite fallback & copyright year ----------
+  const todayRef = getToday();
+  $$('[data-expires]').forEach(el => {
+    if (new Date(el.dataset.expires + 'T23:59:59') < todayRef) el.hidden = true;
+  });
+  const inviteSlot = $('[data-invite-slot]');
+  if (inviteSlot) {
+    const timed = $$('[data-end]', inviteSlot)
+      .filter(el => new Date(el.dataset.end + 'T23:59:59') >= todayRef)
+      .sort((a, b) => (a.dataset.start || a.dataset.end).localeCompare(b.dataset.start || b.dataset.end));
+    const fb = $('[data-invite-fallback]', inviteSlot);
+    if (timed.length) {
+      timed.forEach((el, idx) => { el.hidden = idx !== 0; if (idx === 0) forceReveal(el); });
+      if (fb) fb.hidden = true;
+    } else if (fb) {
+      fb.hidden = false;
+      forceReveal(fb);
+    }
+  }
   $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 
   // ---------- Service Worker registration ----------
