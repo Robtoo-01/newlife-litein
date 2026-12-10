@@ -1,4 +1,4 @@
-const CACHE = 'newlife-litein-v2';
+const CACHE = 'newlife-litein-v4';
 const CORE = [
   '/',
   '/visit',
@@ -11,8 +11,8 @@ const CORE = [
   '/about',
   '/assets/css/site.css',
   '/assets/js/site.js',
-  '/assets/fonts/fraunces-400-1.woff2',
-  '/assets/fonts/instrument-sans-400-2.woff2',
+  '/assets/fonts/lato-latin-400-normal.woff2',
+  '/assets/fonts/lato-latin-900-normal.woff2',
   '/assets/logo/newlife-icon.svg',
   '/sunday-service.ics',
   '/site.webmanifest'

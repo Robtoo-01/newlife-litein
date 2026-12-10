@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="New Life Church Litein">
-  <rect width="64" height="64" rx="14" fill="#132039"/>
-  <path d="M14 42c6-4.6 13-7 18-7s12 2.4 18 7" fill="none" stroke="#f9b81f" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-  <path d="M32 13v35M21.5 25h21" fill="none" stroke="#f9b81f" stroke-width="5.5" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="New Life Prayer Center and Church, Litein"><circle cx="32" cy="32" r="32" fill="#1F2F63"/><path d="M18 38a14 14 0 0 1 28 0Z" fill="#F3D27A"/><path d="M15.56 32.01L11.33 30.48 M19.63 25.63L16.44 22.44 M44.37 25.63L47.56 22.44 M48.44 32.01L52.67 30.48" stroke="#F3D27A" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M3.73 47C12 41 22 37.5 32 37.5S52 41 60.27 47A32 32 0 0 1 3.73 47Z" fill="#2F7A4B"/><path d="M9.54 50Q32 37.00 54.46 50" stroke="#A9DDB4" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M15.41 56.5Q32 47.50 48.59 56.5" stroke="#A9DDB4" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M32 8v31M23 18.5h18" stroke="#FFFFFF" stroke-width="5.6" stroke-linecap="round" fill="none"/></svg>
