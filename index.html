@@ -84,7 +84,6 @@
         <li class="nav__mobile-only"><a href="/contact" data-nav="contact">Contact</a></li>
       </ul>
       <div class="nav__cta">
-        <a class="btn btn--ghost btn--sm nav__live" href="/watch#latest" data-watch-cta><svg class="i" aria-hidden="true"><use href="#i-play"/></svg> <span>Watch</span></a>
         <a class="btn btn--primary btn--sm" href="/visit#plan">Plan your visit</a>
       </div>
       <p class="nav__mobile-only nav__social">
@@ -111,13 +110,17 @@
         <a class="btn btn--primary" href="/watch#latest" data-watch-cta data-watch-long><svg class="i" aria-hidden="true"><use href="#i-play"/></svg> <span>Watch latest message</span></a>
         <a class="btn btn--ghost" href="/visit#plan">Plan your visit <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
+      <nav class="hero__quick" aria-label="Pray, listen, give">
+        <a href="https://www.youtube.com/@pastorrop/live" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-hands"/></svg><span><b>Pray tonight</b> 8:00 PM</span></a>
+        <a href="/watch#radio"><svg class="i" aria-hidden="true"><use href="#i-radio"/></svg><span><b>Radio</b> light on data</span></a>
+        <a href="/give"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span><b>Give</b> till 6887385</span></a>
+      </nav>
     </div>
     <div class="hero__media">
       <div class="hero__photo">
         <picture><source type="image/avif" srcset="/images/holy-communion-15-nov-2026-640.avif 640w, /images/holy-communion-15-nov-2026.avif 1280w" sizes="(max-width: 720px) 100vw, 50vw"><source type="image/webp" srcset="/images/holy-communion-15-nov-2026-640.webp 640w, /images/holy-communion-15-nov-2026.webp 1280w" sizes="(max-width: 720px) 100vw, 50vw"><img src="/images/holy-communion-15-nov-2026.jpg" width="1280" height="720" alt="The New Life Church Litein congregation worshipping with raised hands at the Holy Communion service on 15 November 2026" fetchpriority="high"></picture>
       </div>
       <div class="hero__card service-card">
-        <a class="live-pill live-pill--light" href="/watch" data-live-status style="margin-bottom:var(--s-2)"><span class="live-dot" aria-hidden="true"></span><span>Sunday 9:00 AM · Prayer 8:00 PM</span></a>
         <span class="badge"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg> Every Sunday</span>
         <p class="time">9:00 AM – 1:00 PM</p>
         <ul class="meta">
@@ -133,18 +136,17 @@
   </div>
 </section>
 
-<section class="wrap" aria-label="Watch, pray, listen">
+<section class="wrap quick-section" aria-label="Watch, pray, listen">
   <nav class="quick" aria-label="Watch, pray, listen">
     <a href="/watch#latest"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><b>Latest message</b><span>Sunday sermon on YouTube</span></a>
-    <a href="https://www.youtube.com/@pastorrop/live" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-hands"/></svg><b>Pray tonight</b><span>Live every night, 8:00 PM</span></a>
+    <a href="https://www.youtube.com/@pastorrop/live" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-hands"/></svg><b>Pray tonight</b><span>Live every night, 8:00 PM</span><span lang="sw">Omba nasi usiku wa leo</span></a>
     <a href="/watch#radio"><svg class="i" aria-hidden="true"><use href="#i-radio"/></svg><b>Shine Jesus FM</b><span>Radio · audio only, light on data</span></a>
     <a href="/give"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><b>Give</b><span>M-PESA till 6887385</span></a>
   </nav>
 </section>
 
 <section class="wrap invite-line" aria-label="Notice" data-invite-slot>
-  <p class="notice" data-expires="2026-12-13" data-start="2026-12-02" data-end="2026-12-13"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg><span><strong>Newlife family:</strong> Holy Communion at Mavueni, Kilifi County, 2–13 December, 8:00 AM daily. <a href="/events#mavueni-holy-communion-2026-12">Event details</a></span></p>
-  <p class="notice" data-invite-fallback hidden><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg><span><strong>This week:</strong> Sunday 9:00 AM · Midweek fellowship Wednesday 3:00 PM · Prayer online every night 8:00 PM. <a href="/events">All programmes</a></span></p>
+  <p class="notice" data-invite-fallback><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg><span><strong>This week at New Life Litein:</strong> Sunday 9:00 AM · Midweek fellowship Wednesday 3:00 PM · Prayer online every night 8:00 PM. <a href="/events">All programmes</a></span></p>
 </section>
 
 <section class="section section--ink" aria-labelledby="watch-title">
@@ -167,8 +169,7 @@
       </ul>
       <div class="actions">
         <a class="btn btn--primary" href="/watch">All messages</a>
-        <a class="btn btn--ghost" href="/watch#radio"><svg class="i" aria-hidden="true"><use href="#i-radio"/></svg> Listen to the radio</a>
-        <a class="btn btn--ghost" href="https://www.youtube.com/@pastorrop?sub_confirmation=1" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-youtube"/></svg> Subscribe</a>
+        <a class="link-arrow" href="/watch#radio">Listen to Shine Jesus FM <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </div>
@@ -181,13 +182,14 @@
     </div>
     <div data-reveal>
       <h2 id="visit-title">Your first Sunday, made simple.</h2>
+      <p class="hero__sw sw-sub" lang="sw">Jumapili yako ya kwanza, kwa urahisi.</p>
       <p class="lead">No need to know the songs or what to wear. Here's what a Sunday morning looks like.</p>
       <ol class="steps">
         <li><div><h3>Arrive by 9:00 AM</h3><p>We're opposite Koiwa Road junction, near Litein Shopping Centre. Parking is close by, and any boda boda rider knows the way.</p></div></li>
         <li><div><h3>Worship &amp; the Word</h3><p>Joyful praise, choir ministry and clear Bible teaching, in English and Kiswahili.</p></div></li>
         <li><div><h3>Stay for prayer</h3><p>Every service makes room for prayer. Ushers can connect you with Pastor Rop or the prayer team.</p></div></li>
       </ol>
-      <div class="actions" style="margin-top:var(--s-6)">
+      <div class="actions actions--spaced">
         <a class="btn btn--ink" href="/visit">What to expect</a>
         <a class="link-arrow" href="/visit#faq">Read the FAQ <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
@@ -202,13 +204,15 @@
       <h2 id="min-title">Ways to meet with God — and each other.</h2>
       <p class="lead">A Bible-believing, Spirit-filled church: prayer first, rooted in the Word, and a family for everyone. There's always room for one more.</p>
     </div>
-    <div class="grid grid--2">
-      <a class="card card--hover" href="/ministries#worship" style="text-decoration:none" data-reveal><h3>Sunday worship</h3><p>Praise, a practical Bible message and prayer for your needs. The best place to start.</p></a>
-      <a class="card card--hover" href="/ministries#prayer" style="text-decoration:none" data-reveal><h3>Prayer, healing &amp; counselling</h3><p>Pray with Pastor Rop or the prayer team, in person, by phone or online, for healing and freedom.</p></a>
-      <a class="card card--hover" href="/ministries#communion" style="text-decoration:none" data-reveal><h3>Holy Communion</h3><p>Monthly seasons at the Lord's Table to remember the cross and receive restoration.</p></a>
-      <a class="card card--hover" href="/ministries#choir" style="text-decoration:none" data-reveal><h3>Choirs, fellowships &amp; kids</h3><p>Sing, serve and grow with people who will know your name. Children and young people are part of everything.</p></a>
-    </div>
-    <p style="margin-top:var(--s-6)"><a class="link-arrow" href="/about">Our story &amp; beliefs <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    <nav class="ministry-nav" aria-label="Ministries">
+      <a class="chip" href="/ministries#worship">Sunday worship</a>
+      <a class="chip" href="/ministries#prayer">Prayer &amp; counselling</a>
+      <a class="chip" href="/ministries#healing">Healing &amp; deliverance</a>
+      <a class="chip" href="/ministries#communion">Holy Communion</a>
+      <a class="chip" href="/ministries#choir">Choirs &amp; fellowships</a>
+      <a class="chip" href="/ministries#kids">Kids &amp; youth</a>
+    </nav>
+    <p class="section-more"><a class="link-arrow" href="/about">Our story &amp; beliefs <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
@@ -221,7 +225,7 @@
       <h2 id="pastor-title">Pastor Patrick Rop</h2>
       <p class="lead">Senior Pastor, New Life Church Litein</p>
       <p>Pastor Rop leads the church with a passion for prayer and the transforming power of the Gospel — calling believers to stand firm, and to trust God for healing and breakthrough.</p>
-      <blockquote class="quote" style="font-size:var(--step-2);margin-block:var(--s-6)">“This is the Lord's doing; it is marvellous in our eyes.”<cite>Psalm 118:23</cite></blockquote>
+      <blockquote class="quote quote--pastor">“This is the Lord's doing; it is marvellous in our eyes.”<cite>Psalm 118:23</cite></blockquote>
       <div class="actions">
         <a class="btn btn--ink" href="/about#leadership">Our leadership</a>
         <a class="link-arrow" href="/connect#prayer">Book a counselling session <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -231,11 +235,12 @@
 </section>
 
 <section class="section section--tea" aria-labelledby="stories-title">
-  <div class="wrap wrap--narrow" style="text-align:center" data-reveal>
-    <h2 id="stories-title">“Give thanks to the Lord, for He is good.”</h2>
+  <div class="wrap wrap--narrow stories" data-reveal>
+    <h2 id="stories-title">Testimonies from our church family</h2>
+    <p class="stories__verse">“Give thanks to the Lord, for He is good.”</p>
     <p class="lead">Our church family has stories of answered prayer, restored families and new beginnings. We share them only with permission.</p>
-    <button class="embed" type="button" style="margin-top:var(--s-6)" data-embed="https://www.youtube-nocookie.com/embed/qGmLH2921WQ?autoplay=1&amp;cc_load_policy=1" aria-label="Play the Testimony Service video">
-      <img src="https://i.ytimg.com/vi/qGmLH2921WQ/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+    <button class="embed embed--spaced" type="button" data-embed="https://www.youtube-nocookie.com/embed/qGmLH2921WQ?autoplay=1&amp;cc_load_policy=1" aria-label="Play the Testimony Service video">
+      <picture><source type="image/avif" srcset="/images/worship-640.avif 640w, /images/worship.avif 960w" sizes="(max-width: 720px) 100vw, 720px"><source type="image/webp" srcset="/images/worship-640.webp 640w, /images/worship.webp 960w" sizes="(max-width: 720px) 100vw, 720px"><img src="/images/worship.jpg" alt="" width="960" height="640" loading="lazy"></picture>
       <span class="embed__play"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span>
       <span class="embed__label"><b>Testimony Service</b><small>18 October 2026 · plays from YouTube</small></span>
     </button>
@@ -247,7 +252,7 @@
   <div class="wrap" data-reveal>
     <svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>
     <h2 id="cta-title">There's a seat saved for you this Sunday.</h2>
-    <p class="lead">9:00 AM – 1:00 PM · Opposite Koiwa Road junction, near Litein Shopping Centre, Litein. Come as you are.</p>
+    <p class="lead">Come as you are. <span lang="sw">Karibu Jumapili hii.</span></p>
     <div class="actions">
       <a class="btn btn--primary" href="/visit#plan">Plan your visit</a>
       <a class="btn btn--ghost" href="/connect#prayer">Request prayer</a>

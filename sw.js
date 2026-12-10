@@ -1,4 +1,4 @@
-const CACHE = 'newlife-litein-v8';
+const CACHE = 'newlife-litein-v10';
 const CORE = [
   '/',
   '/visit',
