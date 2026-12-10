@@ -135,7 +135,7 @@
       state = 'live';
       text = 'Live now · Nightly Prayer';
       shortText = 'Live now';
-      href = 'https://www.facebook.com/search/top?q=Pst%20Rop';
+      href = 'https://www.youtube.com/@pastorrop/live';
     } else if (now.day === 3 && mins >= 900 && mins < 1140) {
       state = 'live';
       text = 'Happening now · Midweek Fellowship';
@@ -170,6 +170,18 @@
       }
       if (fullEl.textContent !== text) fullEl.textContent = text;
       if (shortEl.textContent !== shortText) shortEl.textContent = shortText;
+    });
+
+    // Watch buttons: point at a live stream only while one is actually on.
+    let w = { href: '/watch#latest', long: 'Watch latest message', short: 'Watch', live: false };
+    if (now.day === 0 && mins >= 570 && mins < 780) w = { href: 'https://www.youtube.com/@pastorrop/live', long: 'Watch Sunday live', short: 'Live now', live: true };
+    else if (mins >= 1200 && mins < 1260) w = { href: 'https://www.youtube.com/@pastorrop/live', long: 'Join prayer live', short: 'Pray live', live: true };
+    $$('[data-watch-cta]').forEach(el => {
+      el.href = w.href;
+      if (w.live) { el.target = '_blank'; el.rel = 'noopener'; } else { el.removeAttribute('target'); el.removeAttribute('rel'); }
+      const label = el.querySelector('span');
+      if (label) label.textContent = el.hasAttribute('data-watch-long') ? w.long : w.short;
+      el.classList.toggle('is-live', w.live);
     });
 
     const officeEl = $('[data-office-status]');

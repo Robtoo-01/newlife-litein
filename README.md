@@ -44,7 +44,7 @@ There is **no build step** — it's pure static HTML, CSS and vanilla JS. Serve 
 
 ## Privacy & security
 
-- No cookies are set on load; YouTube and Google Maps are **click-to-load**, and there is no third-party tracking.
+- No cookies are set on load; YouTube and Google Maps are **click-to-load**. Visits are counted with cookie-free **Cloudflare Web Analytics** (enable it in the Pages project; the CSP in `_headers` already allows `static.cloudflareinsights.com` and `cloudflareinsights.com`).
 - Forms validate inline and open directly in WhatsApp (`wa.me/254741277938`) — nothing is stored on a server.
 - Security headers (strict CSP, HSTS, `X-Frame-Options`, `Permissions-Policy`, `worker-src 'self'`) ship in `_headers`.
 
@@ -52,3 +52,4 @@ There is **no build step** — it's pure static HTML, CSS and vanilla JS. Serve 
 
 1. Push to GitHub and connect to Cloudflare Pages.
 2. Framework preset: **None**, build command: *(empty)*, output directory: `/`.
+3. Visit counts: in the Cloudflare dashboard open **Workers & Pages → this project → Metrics → Web Analytics → Enable**. Cloudflare adds the cookie-free beacon to every page on the next deploy, with no code or token to paste.
